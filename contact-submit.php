@@ -53,9 +53,26 @@ $name = $sanitize($_POST['name'] ?? '');
 $email = $sanitize($_POST['email'] ?? '');
 $phone = $sanitize($_POST['phone'] ?? '');
 $project = $sanitize($_POST['project'] ?? '');
+$budget = $sanitize($_POST['budget'] ?? '');
+$timeline = $sanitize($_POST['timeline'] ?? '');
 $source = $sanitize($_POST['source'] ?? '');
 $message = $sanitize($_POST['message'] ?? '');
+$utmSource = $sanitize($_POST['utm_source'] ?? '');
+$utmMedium = $sanitize($_POST['utm_medium'] ?? '');
+$utmCampaign = $sanitize($_POST['utm_campaign'] ?? '');
+$utmContent = $sanitize($_POST['utm_content'] ?? '');
+$utmTerm = $sanitize($_POST['utm_term'] ?? '');
+$landingPage = $sanitize($_POST['landing_page'] ?? '');
 $privacyAccepted = isset($_POST['privacy']);
+
+$acceptHeader = $_SERVER['HTTP_ACCEPT'] ?? '';
+$wantsJson = stripos($acceptHeader, 'application/json') !== false;
+
+$returnUrl = '/contact.html';
+$rawReturn = trim((string)($_POST['return_url'] ?? ''));
+if ($rawReturn !== '' && preg_match('#^/[a-zA-Z0-9/_-]*$#', $rawReturn)) {
+    $returnUrl = $rawReturn;
+}
 
 // Anti-spam checks
 $honeypot = $_POST['company_website'] ?? '';
@@ -113,12 +130,37 @@ if ($honeypot !== '') {
             $lines[] = "Project Type: {$project}";
         }
 
+        if ($budget !== '') {
+            $lines[] = "Estimated Budget: {$budget}";
+        }
+
+        if ($timeline !== '') {
+            $lines[] = "Estimated Commencement: {$timeline}";
+        }
+
         if ($source !== '') {
             $lines[] = "Where did you hear about us: {$source}";
         }
 
         if ($message !== '') {
             $lines[] = "Project Details:\n{$message}";
+        }
+
+        $attribution = array_filter([
+            'Landing Page' => $landingPage,
+            'UTM Source' => $utmSource,
+            'UTM Medium' => $utmMedium,
+            'UTM Campaign' => $utmCampaign,
+            'UTM Content' => $utmContent,
+            'UTM Term' => $utmTerm,
+        ], static fn (string $v): bool => $v !== '');
+
+        if ($attribution) {
+            $attrLines = ['Campaign Attribution:'];
+            foreach ($attribution as $label => $value) {
+                $attrLines[] = "- {$label}: {$value}";
+            }
+            $lines[] = implode("\n", $attrLines);
         }
 
         $lines[] = 'Privacy Policy Accepted: Yes';
@@ -165,6 +207,21 @@ if ($honeypot !== '') {
     $logEvent(['status' => $status]);
 }
 
+if ($wantsJson) {
+    $statusCode = empty($errors) ? 200 : ($errorDetails !== null ? 500 : 422);
+    http_response_code($statusCode);
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    echo json_encode([
+        'ok' => empty($errors),
+        'errors' => $errors,
+        'message' => empty($errors)
+            ? 'Your consultation request has been received. A member of the LuxCraft team will reach out within one business day.'
+            : ($errors[0] ?? 'Unable to submit your request.'),
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
 $pageTitle = $errors ? 'Submission Error' : 'Thank You';
 $statusClass = $errors ? 'error' : 'success';
 ?>
@@ -179,13 +236,19 @@ $statusClass = $errors ? 'error' : 'success';
     </title>
     <link rel="stylesheet" href="/assets/styles.css">
     <script src="/assets/js/analytics.js?v=1.0.1" defer></script>
-    <?php if (empty($errors)): ?>
+    <?php if (empty($errors) && $honeypot === ''): ?>
     <script>
         window.fbq = window.fbq || function() {
             window.fbq.queue = window.fbq.queue || [];
             window.fbq.queue.push(arguments);
         };
         fbq('track', 'Lead');
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function() { window.dataLayer.push(arguments); };
+        gtag('event', 'generate_lead', {
+            event_category: 'consultation',
+            event_label: <?= json_encode($project !== '' ? $project : 'general', JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>
+        });
     </script>
     <?php endif; ?>
     <style>
@@ -322,7 +385,7 @@ else: ?>
 endif; ?>
 
             <div class="contact-response__actions">
-                <a class="primary" href="/contact.html">Back to Contact Page</a>
+                <a class="primary" href="<?= htmlspecialchars($returnUrl, ENT_QUOTES, 'UTF-8'); ?>"><?= $returnUrl === '/contact.html' ? 'Back to Contact Page' : 'Return to Consultation Page'; ?></a>
                 <a class="secondary" href="/index.html">Return Home</a>
             </div>
         </div>
