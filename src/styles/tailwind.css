@@ -743,6 +743,20 @@
     }
   }
 
+  @media (min-width: 1024px) and (min-height: 640px) {
+    .portfolio-detail-overview__media {
+      --gallery-sticky-top: calc(var(--header-height-desktop) + 1rem);
+      position: sticky;
+      top: var(--gallery-sticky-top);
+    }
+
+    .portfolio-detail-overview__media .portfolio-detail-gallery__display {
+      /* Leave room below the photo for the thumbnails and room filters. */
+      max-height: calc(100vh - var(--gallery-sticky-top) - 19rem);
+      max-height: calc(100dvh - var(--gallery-sticky-top) - 19rem);
+    }
+  }
+
   .contact-page main,
   .contact-page .lux-section {
     @apply bg-white text-lux-dark;
