@@ -10,6 +10,11 @@
     border-top-right-radius: 0 !important;
   }
 
+  .portfolio-page .portfolio-card__media {
+    aspect-ratio: 3 / 2;
+    max-height: none;
+  }
+
   .portfolio-card__track {
     display: flex;
     width: 100%;
@@ -29,6 +34,11 @@
     object-position: center;
     transition: transform 320ms ease;
     border-radius: 0 !important;
+  }
+
+  .portfolio-page .portfolio-card__media .portfolio-card__image {
+    object-fit: contain;
+    background-color: #f5f5f5;
   }
 
   .portfolio-card__track > .portfolio-card__image {

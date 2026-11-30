@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   const mediaBlocks = document.querySelectorAll('.portfolio-card__media[data-portfolio-images]');
   const cards = new Set();
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   mediaBlocks.forEach((block) => {
     const rawImages = block.dataset.portfolioImages || '[]';
@@ -16,7 +17,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const baseAlt = block.dataset.portfolioAlt || 'Portfolio image';
-    const imageEl = block.querySelector('img');
+    let imageEl = block.querySelector('img');
+    if (!imageEl) return;
     const prevBtn = block.querySelector('[data-portfolio-prev]');
     const nextBtn = block.querySelector('[data-portfolio-next]');
 
@@ -25,115 +27,62 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const normalizeIndex = (index) => ((index % images.length) + images.length) % images.length;
 
-    const renderImage = (index) => {
-      const safeIndex = normalizeIndex(index);
-      currentIndex = safeIndex;
-
-      const nextSrc = images[safeIndex];
-      if (typeof nextSrc === 'string' && nextSrc.length) {
-        imageEl.src = nextSrc;
-      }
-
-      imageEl.alt = `${baseAlt} — Image ${safeIndex + 1}`;
-      block.dataset.portfolioCurrent = String(safeIndex);
-    };
-
-    const waitForAnimation = (animation) => {
-      if (!animation) return Promise.resolve();
-      const { finished } = animation;
-      if (finished && typeof finished.then === 'function') {
-        return finished;
-      }
-
-      if (animation.playState === 'finished') {
-        return Promise.resolve();
-      }
-
-      return new Promise((resolve) => {
-        const handle = () => {
-          animation.removeEventListener('finish', handle);
-          animation.removeEventListener('cancel', handle);
-          resolve();
-        };
-
-        animation.addEventListener('finish', handle, { once: true });
-        animation.addEventListener('cancel', handle, { once: true });
-      });
-    };
-
-    const finishAnimationState = () => {
-      imageEl.style.transform = '';
-      imageEl.style.opacity = '';
-      isAnimating = false;
-    };
-
-    const animateToIndex = async (nextIndex, direction) => {
-      if (typeof imageEl.animate !== 'function') {
-        renderImage(nextIndex);
-        finishAnimationState();
-        return;
-      }
-
-      const travel = 48;
-
-      try {
-        const exitAnimation = imageEl.animate(
-          [
-            { transform: 'translateX(0px)', opacity: 1 },
-            { transform: `translateX(${direction * travel}px)`, opacity: 0 }
-          ],
-          {
-            duration: 220,
-            easing: 'ease-out',
-            fill: 'forwards'
-          }
-        );
-
-        await waitForAnimation(exitAnimation);
-        exitAnimation.cancel();
-
-        renderImage(nextIndex);
-        imageEl.style.transform = `translateX(${-direction * travel}px)`;
-        imageEl.style.opacity = '0';
-
-        const enterAnimation = imageEl.animate(
-          [
-            { transform: `translateX(${-direction * travel}px)`, opacity: 0 },
-            { transform: 'translateX(0px)', opacity: 1 }
-          ],
-          {
-            duration: 260,
-            easing: 'ease-out',
-            fill: 'forwards'
-          }
-        );
-
-        await waitForAnimation(enterAnimation);
-        enterAnimation.cancel();
-      } catch (error) {
-        renderImage(nextIndex);
-      } finally {
-        finishAnimationState();
-      }
-    };
-
-    const stepImage = (delta) => {
+    const stepImage = async (delta) => {
       if (isAnimating) return;
 
       const nextIndex = normalizeIndex(currentIndex + delta);
-      if (nextIndex === currentIndex) {
+      const nextSrc = images[nextIndex];
+      if (nextIndex === currentIndex || typeof nextSrc !== 'string' || !nextSrc) return;
+
+      isAnimating = true;
+      const nextImage = imageEl.cloneNode(false);
+      nextImage.loading = 'eager';
+      nextImage.alt = `${baseAlt} — Image ${nextIndex + 1}`;
+      nextImage.src = nextSrc;
+
+      try {
+        // Keep the current photo visible while the browser loads and decodes the next one.
+        await nextImage.decode();
+      } catch {
+        isAnimating = false;
         return;
       }
 
-      isAnimating = true;
-      const direction = delta > 0 ? -1 : 1;
-      animateToIndex(nextIndex, direction).catch(() => {
-        renderImage(nextIndex);
-        finishAnimationState();
-      });
+      let animation;
+      try {
+        if (!reducedMotion.matches && typeof nextImage.animate === 'function') {
+          nextImage.setAttribute('aria-hidden', 'true');
+          nextImage.style.position = 'absolute';
+          nextImage.style.inset = '0';
+          imageEl.after(nextImage);
+
+          // Reveal the decoded photo over the current one so the card never goes blank.
+          animation = nextImage.animate(
+            [
+              { opacity: 0 },
+              { opacity: 1 }
+            ],
+            { duration: 280, easing: 'ease-out', fill: 'both' }
+          );
+          await animation.finished;
+        }
+      } catch {
+        // The decoded photo can still be displayed if animation is interrupted.
+      } finally {
+        imageEl.replaceWith(nextImage);
+        animation?.cancel();
+        nextImage.style.position = '';
+        nextImage.style.inset = '';
+        nextImage.removeAttribute('aria-hidden');
+        imageEl = nextImage;
+        currentIndex = nextIndex;
+        block.dataset.portfolioCurrent = String(currentIndex);
+        isAnimating = false;
+      }
     };
 
-    renderImage(currentIndex);
+    imageEl.alt = `${baseAlt} — Image 1`;
+    block.dataset.portfolioCurrent = '0';
 
     if (images.length <= 1) {
       if (prevBtn) prevBtn.classList.add('hidden');
