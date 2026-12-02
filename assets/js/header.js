@@ -1,12 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const isHomepage = window.location.pathname === '/' || window.location.pathname === '/index.html' ||
+                     !!document.querySelector('.hero-shell');
   if (document.body) {
     document.body.classList.add('has-fixed-header');
-    
-    // Check if homepage to add layout class
-    const isHomepage = !!document.querySelector('.hero-shell') || 
-                       window.location.pathname === '/' || 
-                       window.location.pathname.endsWith('/index.html') ||
-                       window.location.pathname.endsWith('/');
     if (isHomepage) {
       document.body.classList.add('homepage');
     }
@@ -145,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const floatingBtn = document.createElement('a');
   floatingBtn.id = 'floating-consultation-btn';
   floatingBtn.className = 'floating-consultation-btn';
-  floatingBtn.href = '/contact.html';
+  floatingBtn.href = '/consultation/';
   floatingBtn.innerHTML = `
     <span class="border-glow" aria-hidden="true"></span>
     <span class="border-beam" aria-hidden="true"></span>
@@ -160,11 +156,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Handle smooth scroll on homepage click
   floatingBtn.addEventListener('click', (e) => {
-    const isHomepage = !!document.querySelector('.hero-shell') || 
-                       window.location.pathname === '/' || 
-                       window.location.pathname.endsWith('/index.html') ||
-                       window.location.pathname.endsWith('/');
-    
     if (isHomepage) {
       const contactSection = document.querySelector('[data-contact-form="true"]')?.closest('section');
       if (contactSection) {
@@ -263,7 +254,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const text = (link.textContent || '').trim().toLowerCase();
 
     // Check if it's a contact or consultation link
-    const isContactLink = href.includes('/contact') || href.includes('#consultation');
+    const isContactLink = href.includes('/consultation/') || href.includes('#consultation');
     const isConsultationText = text.includes('consultation');
 
     if (isContactLink || isConsultationText) {

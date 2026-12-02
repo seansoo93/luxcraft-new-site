@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const baseAlt = block.dataset.portfolioAlt || 'Portfolio image';
     let imageEl = block.querySelector('img');
     if (!imageEl) return;
+    const photos = block.hasAttribute('data-responsive-photos') && window.portfolioPhotos;
     const prevBtn = block.querySelector('[data-portfolio-prev]');
     const nextBtn = block.querySelector('[data-portfolio-next]');
 
@@ -38,6 +39,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const nextImage = imageEl.cloneNode(false);
       nextImage.loading = 'eager';
       nextImage.alt = `${baseAlt} — Image ${nextIndex + 1}`;
+      if (photos) {
+        nextImage.srcset = photos.srcset(nextSrc);
+        nextImage.alt = photos.caption(baseAlt, window.galleryTags?.[nextSrc]);
+        nextImage.removeAttribute('width');
+        nextImage.removeAttribute('height');
+      }
       nextImage.src = nextSrc;
 
       try {
@@ -81,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
-    imageEl.alt = `${baseAlt} — Image 1`;
+    if (!imageEl.alt) imageEl.alt = baseAlt;
     block.dataset.portfolioCurrent = '0';
 
     if (images.length <= 1) {

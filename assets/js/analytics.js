@@ -26,6 +26,16 @@
         console.log('Google Analytics initialized with ID:', GA_MEASUREMENT_ID);
     }
 
+    document.addEventListener('click', (event) => {
+        const link = event.target.closest?.('a[href]');
+        if (!link || link.hostname !== 'wa.me') return;
+        const person = { '/6583126212': 'shamim', '/6588991245': 'manfred' }[link.pathname];
+        window.gtag?.('event', 'whatsapp_click', {
+            click_location: link.dataset.trackWhatsapp || (link.closest('footer') ? 'footer' : 'page'),
+            contact_person: person || 'general'
+        });
+    });
+
     // 2. Meta Pixel Setup
     if (!window.fbq) {
         !function(f,b,e,v,n,t,s)

@@ -30,15 +30,18 @@
   <meta name="view-transition" content="same-origin" />
   <link rel="stylesheet" href="/assets/corbesier-icons.css" />
   <link rel="stylesheet" href="/assets/styles.css?v=1.1.1" />
-  <script src="/assets/js/header.js?v=1.1.1" defer></script>
+  <script src="/assets/js/header.js?v=20261202" defer></script>
   <script src="/assets/js/brand-scroll.js" defer></script>
-  <script src="/assets/js/analytics.js" defer></script>
+  <script src="/assets/js/analytics.js?v=20261202" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["HomeAndConstructionBusiness", "GeneralContractor"],
+        "@type": [
+          "HomeAndConstructionBusiness",
+          "GeneralContractor"
+        ],
         "@id": "https://www.luxcraft.sg/#business",
         "name": "LuxCraft",
         "alternateName": "LuxCraft Singapore",
@@ -49,14 +52,9 @@
         "sameAs": [
           "https://www.instagram.com/luxcraft.studio/",
           "https://www.facebook.com/luxcraft.studio",
-          "https://www.tiktok.com/@luxcraft.studio"
-        ],
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "5.0",
-          "bestRating": "5",
-          "reviewCount": "48"
-        }
+          "https://www.tiktok.com/@luxcraft.studio",
+          "https://qanvast.com/sg/interior-designers-architects/luxcraft-2533"
+        ]
       },
       {
         "@type": "Person",
@@ -64,7 +62,9 @@
         "name": "Manfred",
         "jobTitle": "Lead Interior Designer",
         "url": "https://www.luxcraft.sg/about",
-        "worksFor": {"@id": "https://www.luxcraft.sg/#business"}
+        "worksFor": {
+          "@id": "https://www.luxcraft.sg/#business"
+        }
       },
       {
         "@type": "Person",
@@ -72,7 +72,9 @@
         "name": "Shamim",
         "jobTitle": "Project Manager",
         "url": "https://www.luxcraft.sg/about",
-        "worksFor": {"@id": "https://www.luxcraft.sg/#business"}
+        "worksFor": {
+          "@id": "https://www.luxcraft.sg/#business"
+        }
       },
       {
         "@type": "Person",
@@ -80,7 +82,9 @@
         "name": "Christopher",
         "jobTitle": "Design Consultant",
         "url": "https://www.luxcraft.sg/about",
-        "worksFor": {"@id": "https://www.luxcraft.sg/#business"}
+        "worksFor": {
+          "@id": "https://www.luxcraft.sg/#business"
+        }
       }
     ]
   }
@@ -174,7 +178,7 @@
             <span class="about-intro__eyebrow lux-tag">Who We Are</span>
             <h2 class="about-intro__title !text-lux-dark !font-semibold">Your go-to interior designer in Singapore</h2>
             <p class="about-intro__body">
-              Welcome to LuxCraft, your trusted, HDB-approved interior designer in Singapore. We specialize in a wide range of <a href="/services">services</a>
+              LuxCraft is a Singapore interior design studio. For HDB projects, we coordinate the design and work with HDB-registered renovation subcontractors. We specialize in a wide range of <a href="/services">services</a>
               including hacking, bespoke carpentry, painting, glass and metal work, masonry, tiling, electrical work, and plumbing for both residential and commercial spaces.
             </p>
             </p>
@@ -451,11 +455,11 @@
         class="lux-container rounded-[3rem] border border-white/10 bg-white/5 p-12 text-center shadow-lux backdrop-blur">
         <h2 class="text-3xl font-semibold sm:text-4xl text-white">Meet us for a consultation</h2>
         <p class="mx-auto mt-4 max-w-2xl text-base text-white/70">
-          Arrange a visit to our Woodlands Bizhub studio or schedule a virtual session. We'll walk through your floor
+          Read <a class="underline" href="https://qanvast.com/sg/interior-designers-architects/luxcraft-2533">homeowner reviews on Qanvast</a>. Arrange a visit to our Woodlands Bizhub studio or schedule a virtual session. We'll walk through your floor
           plan, budget, and aspirations step by step.
         </p>
         <div class="mt-8 flex flex-wrap justify-center gap-4">
-          <a href="/contact" class="lux-button lux-button--reverse">Book an Appointment</a>
+          <a href="/consultation/" class="lux-button lux-button--reverse">Book an Appointment</a>
           <a href="/portfolio"
             class="inline-flex items-center gap-2 rounded-full border border-white/10 px-6 py-3 text-sm font-semibold uppercase tracking-[0.3em] text-white/80 hover:bg-white/10">
             View Past Works

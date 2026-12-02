@@ -53,6 +53,10 @@ document.addEventListener('DOMContentLoaded', () => {
       displayImage.dataset.initialized = 'true';
     }
 
+    const photos = sourceElement?.hasAttribute('data-responsive-photos') && window.portfolioPhotos;
+    const caption = gallery.querySelector('[data-gallery-caption]');
+    const original = gallery.querySelector('[data-gallery-original]');
+    thumbnailsHost.replaceChildren();
     const buttons = usableImages.map((src, index) => {
       const button = document.createElement('button');
       button.type = 'button';
@@ -65,11 +69,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const tag = (typeof window.galleryTags !== 'undefined' && window.galleryTags[cleanedPath]) ? window.galleryTags[cleanedPath] : 'Others';
       button.dataset.galleryTag = tag;
       
-      button.setAttribute('aria-label', `${baseAlt} — Image ${index + 1}`);
+      button.setAttribute('aria-label', `${photos ? photos.caption(baseAlt, tag) : baseAlt}, photo ${index + 1}`);
 
       const thumbImage = document.createElement('img');
-      thumbImage.src = src;
-      thumbImage.alt = `${baseAlt} thumbnail ${index + 1}`;
+      thumbImage.src = photos ? photos.preview(src, 160) : src;
+      thumbImage.alt = '';
       thumbImage.loading = index === 0 ? 'eager' : 'lazy';
       thumbImage.decoding = 'async';
 
@@ -220,15 +224,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const nextSrc = nextButton.dataset.gallerySrc;
       if (nextSrc) {
+        if (photos) displayImage.srcset = photos.srcset(nextSrc);
         displayImage.src = nextSrc;
+        if (original) original.href = nextSrc;
       }
 
-      const description = `${baseAlt} — Image ${normalizedIndex + 1}`;
+      const description = photos ? photos.caption(baseAlt, nextButton.dataset.galleryTag) : baseAlt;
+      if (caption) caption.textContent = description;
       displayImage.alt = description;
       displayImage.dataset.galleryIndex = String(normalizedIndex);
 
       currentIndex = normalizedIndex;
-      scrollThumbnailIntoView(nextButton);
+      if (focus) scrollThumbnailIntoView(nextButton);
 
       if (focus) {
         nextButton.focus();

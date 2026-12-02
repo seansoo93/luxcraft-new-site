@@ -21,6 +21,9 @@ jobs:
           php -l contact-submit.php
           python3 -m unittest discover -s tests -v
 
+      - name: Check public pages, links and images
+        run: python3 scripts/check-site.py
+
       - name: Deploy via FTPS
         id: deploy
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -42,6 +45,9 @@ jobs:
             **/scratch/**
             **/tests/**
             **/scripts/**
+            **/raw/**
+            **/current-luxcraft.sg.html
+            **/footer.html
             **/mail-diagnostics.php
             **/*.log
             **/.luxcraft-private/**

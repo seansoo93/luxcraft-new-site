@@ -11,7 +11,7 @@
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.luxcraft.sg/consultation" />
+  <meta property="og:url" content="https://www.luxcraft.sg/consultation/" />
   <meta property="og:title" content="Book a Design Consultation | LuxCraft Interior Design Singapore" />
   <meta property="og:description"
     content="5.0★ Google-rated Singapore interior designers with our own Woodlands carpentry workshop. Book a complimentary floor-plan and renovation consultation." />
@@ -24,7 +24,7 @@
     content="Thoughtful Singapore interior design, 100% solid plywood carpentry and transparent itemised pricing. Book your consultation today." />
   <meta name="twitter:image" content="https://www.luxcraft.sg/assets/images/Hero-1.jpg" />
 
-  <link rel="canonical" href="https://www.luxcraft.sg/consultation" />
+  <link rel="canonical" href="https://www.luxcraft.sg/consultation/" />
   <link rel="icon" type="image/png" href="/assets/images/favicon.png" sizes="192x192" />
 
   <!-- Fonts & Preload Hero Asset for Fast LCP -->
@@ -40,39 +40,52 @@
   <link rel="stylesheet" href="/assets/css/consultation-lp.css?v=1.0.3" />
 
   <!-- Existing GA4 & Meta Pixel (single instance, zero duplication) -->
-  <script src="/assets/js/analytics.js?v=1.0.1" defer></script>
-  <script src="/assets/js/consultation-lp.js?v=1.0.1" defer></script>
+  <script src="/assets/js/analytics.js?v=20261202" defer></script>
+  <script src="/assets/js/consultation-lp.js?v=20261202" defer></script>
 
   <!-- Structured Data (Verified Business Details & Reviews) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": ["HomeAndConstructionBusiness", "GeneralContractor"],
-    "@id": "https://www.luxcraft.sg/#business",
-    "name": "LuxCraft",
-    "legalName": "LuxCraft Pte. Ltd.",
-    "taxID": "202343751W",
-    "url": "https://www.luxcraft.sg/consultation",
-    "image": "https://www.luxcraft.sg/assets/images/Hero-1.jpg",
-    "telephone": "+65 8312 6212",
-    "email": "contact@luxcraft.sg",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "190 Woodlands Industrial Park E5, Woodlands Bizhub, #04-05",
-      "addressLocality": "Singapore",
-      "postalCode": "757516",
-      "addressCountry": "SG"
-    },
-    "areaServed": {
-      "@type": "Country",
-      "name": "Singapore"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5.0",
-      "bestRating": "5",
-      "reviewCount": "48"
-    }
+    "@graph": [
+      {
+        "@type": [
+          "HomeAndConstructionBusiness",
+          "GeneralContractor"
+        ],
+        "@id": "https://www.luxcraft.sg/#business",
+        "name": "LuxCraft",
+        "legalName": "LuxCraft Pte. Ltd.",
+        "taxID": "202343751W",
+        "url": "https://www.luxcraft.sg/",
+        "image": "https://www.luxcraft.sg/assets/images/Hero-1.jpg",
+        "telephone": "+65 8312 6212",
+        "email": "contact@luxcraft.sg",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "190 Woodlands Industrial Park E5, Woodlands Bizhub, #04-05",
+          "addressLocality": "Singapore",
+          "postalCode": "757516",
+          "addressCountry": "SG"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Singapore"
+        },
+        "sameAs": [
+          "https://qanvast.com/sg/interior-designers-architects/luxcraft-2533"
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://www.luxcraft.sg/consultation/#webpage",
+        "url": "https://www.luxcraft.sg/consultation/",
+        "name": "Book a renovation design consultation",
+        "about": {
+          "@id": "https://www.luxcraft.sg/#business"
+        }
+      }
+    ]
   }
   </script>
 </head>
@@ -833,10 +846,9 @@
                 <span class="lp-faq-icon" aria-hidden="true"></span>
               </summary>
               <div class="lp-faq-answer">
-                LuxCraft manages statutory submissions for you — including HDB renovation permits (hacking, electrical
-                and plumbing notices) and condominium MCST contractor registrations, floor plans and lift-protection
-                arrangements. All subcontractors are certified and registered in their respective trades, including
-                EMA-licensed electrical works.
+                For HDB renovations, LuxCraft coordinates permit submissions with the appointed HDB-registered contractor.
+                Ask us for the contractor’s details before work begins. For condominium projects, we coordinate
+                registration, floor plans and lift protection with the management office.
               </div>
             </details>
 
@@ -958,8 +970,8 @@
               </div>
 
               <!-- Attribution & Return Path -->
-              <input type="hidden" name="return_url" value="/consultation" />
-              <input type="hidden" name="landing_page" value="/consultation" />
+              <input type="hidden" name="return_url" value="/consultation/" />
+              <input type="hidden" name="landing_page" value="/consultation/" />
               <input type="hidden" name="source" value="Consultation Landing Page" />
               <input type="hidden" name="utm_source" value="" />
               <input type="hidden" name="utm_medium" value="" />

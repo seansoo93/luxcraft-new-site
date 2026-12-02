@@ -278,10 +278,6 @@
       el.addEventListener('click', () => {
         const location = el.getAttribute('data-track-whatsapp') || 'unknown';
         const person = el.getAttribute('data-wa-person') || 'general';
-        trackGA('whatsapp_click', {
-          click_location: location,
-          contact_person: person,
-        });
         trackMeta('Contact', { content_name: `whatsapp_${person}`, content_category: location });
       });
     });
