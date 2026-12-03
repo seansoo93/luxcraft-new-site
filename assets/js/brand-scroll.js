@@ -58,6 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let startScrollLeft = 0;
   let autoPaused = false;
   let lastTimestamp = null;
+  let scrollRemainder = 0;
   let userScrollTimeout = null;
   const SPEED_PX_PER_SECOND = 60; // Slightly slower for elegance
 
@@ -69,6 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const resumeAuto = () => {
     isUserInteracting = false;
     lastTimestamp = null; // Reset timestamp to avoid large delta jumps
+    scrollRemainder = 0;
     autoPaused = false;
   };
 
@@ -160,7 +162,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Only auto-scroll if user is NOT interacting
     if (!autoPaused && !isMouseDown && !isUserInteracting && loopWidth) {
-      brandsContainer.scrollLeft += (SPEED_PX_PER_SECOND * delta) / 1000;
+      // Scroll offsets can snap to whole pixels. Carry subpixel progress to the next frame.
+      scrollRemainder += (SPEED_PX_PER_SECOND * delta) / 1000;
+      const pixels = Math.floor(scrollRemainder);
+      if (pixels > 0) {
+        brandsContainer.scrollLeft += pixels;
+        scrollRemainder -= pixels;
+      }
     }
 
     requestAnimationFrame(autoScroll);
