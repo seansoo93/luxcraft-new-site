@@ -309,6 +309,36 @@
     display: block;
   }
 
+  .portfolio-photo-viewer {
+    width: min(96vw, 96rem);
+    max-height: 94dvh;
+    margin: auto;
+    padding: 0.75rem;
+    border-radius: 16px;
+    background: #fff;
+    color: #111;
+  }
+
+  .portfolio-photo-viewer::backdrop {
+    background: rgb(0 0 0 / 82%);
+  }
+
+  .portfolio-photo-viewer button {
+    margin-bottom: 0.65rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid #d4d4d4;
+    border-radius: 999px;
+    font-size: 0.875rem;
+  }
+
+  .portfolio-photo-viewer img {
+    display: block;
+    width: auto;
+    max-height: calc(94dvh - 4rem);
+    margin-inline: auto;
+    object-fit: contain;
+  }
+
   .portfolio-detail-gallery__thumbs-container {
     position: relative;
     display: flex;
@@ -422,7 +452,6 @@
     overflow: hidden;
     cursor: pointer;
     background: rgba(17, 17, 17, 0.08);
-    transition: transform 180ms ease;
     aspect-ratio: 3 / 2;
     flex: 0 0 clamp(100px, 25vw, 140px);
     isolation: isolate;
@@ -440,19 +469,18 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(0deg, rgba(17, 17, 17, 0.35), rgba(17, 17, 17, 0.35));
+    background: rgba(0, 0, 0, 0.32);
     opacity: 0.55;
     transition: opacity 160ms ease;
     pointer-events: none;
-    mix-blend-mode: multiply;
   }
 
   .portfolio-detail-gallery__thumb.is-active::after {
     opacity: 0;
   }
 
-  .portfolio-detail-gallery__thumb:hover::after,
-    .portfolio-detail-gallery__thumb:focus-visible::after {
+  .portfolio-detail-gallery__thumb:not(.is-active):hover::after,
+  .portfolio-detail-gallery__thumb:not(.is-active):focus-visible::after {
     opacity: 0.2;
   }
 

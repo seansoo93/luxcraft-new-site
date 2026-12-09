@@ -56,6 +56,29 @@ document.addEventListener('DOMContentLoaded', () => {
     const photos = sourceElement?.hasAttribute('data-responsive-photos') && window.portfolioPhotos;
     const caption = gallery.querySelector('[data-gallery-caption]');
     const original = gallery.querySelector('[data-gallery-original]');
+    if (original && typeof HTMLDialogElement !== 'undefined' &&
+        typeof HTMLDialogElement.prototype.showModal === 'function') {
+      const viewer = document.createElement('dialog');
+      viewer.className = 'portfolio-photo-viewer';
+      viewer.setAttribute('aria-label', 'Full-size project photo');
+      viewer.innerHTML = `
+        <button type="button" autofocus>← Back to portfolio</button>
+        <img alt="">
+      `;
+      const fullPhoto = viewer.querySelector('img');
+      viewer.querySelector('button').addEventListener('click', () => viewer.close());
+      viewer.addEventListener('close', () => original.focus({ preventScroll: true }));
+      gallery.append(viewer);
+
+      original.addEventListener('click', (event) => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        fullPhoto.src = original.href;
+        fullPhoto.alt = displayImage.alt;
+        viewer.showModal();
+      });
+    }
+
     thumbnailsHost.replaceChildren();
     const buttons = usableImages.map((src, index) => {
       const button = document.createElement('button');
